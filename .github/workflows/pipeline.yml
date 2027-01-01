@@ -13,7 +13,6 @@ jobs:
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v7
         with:
-          registry-url: 'https://registry.npmjs.org'
           node-version: ${{ matrix.node-version }}
       - name: install dependencies
         run: npm install
@@ -49,3 +48,5 @@ jobs:
           git push --tags
       - name: publish
         run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_ACCESS_TOKEN }}
